@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ThriveIQ Beta · Testing Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf9f4; --card:#ffffff; --ink:#2b2a26; --ink-soft:#5c574e; --ink-faint:#8a8276;
+    --accent:#9a7a14; --accent-soft:#f3ebd4; --accent-line:#e4d4a6;
+    --teal:#0f6b63; --teal-soft:#e4efec; --teal-line:#c3ddd7;
+    --rule:#e7e0d2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#efe9dd;}
+  body{font-family:'Bricolage Grotesque',sans-serif; color:var(--ink); line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .doc{max-width:7.5in; margin:0 auto; background:var(--paper); padding:0.7in 0.8in 0.8in;}
+
+  .eyb{font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px;}
+  .eyb::before{content:""; width:26px; height:2px; background:var(--accent);}
+  h1{font-size:33px; font-weight:800; letter-spacing:-0.03em; line-height:1.06; margin:12px 0 14px; white-space:nowrap;}
+  h1 em{font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--accent);}
+
+  .intro{font-size:14.5px; color:var(--ink-soft); max-width:6in; margin-bottom:2px;}
+  .intro b{color:var(--ink);}
+
+  .topic{font-size:17px; font-weight:800; color:var(--ink); margin:22px 0 2px; padding-top:13px; border-top:2px solid var(--accent-line); page-break-after:avoid;}
+  .topic .tn{font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:var(--accent); margin-right:9px;}
+  .tix{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-faint); letter-spacing:.03em; margin:1px 0 8px;}
+  p{font-size:13.5px; color:var(--ink-soft); margin-bottom:7px; max-width:6.2in;}
+  p b, li b{color:var(--ink);}
+
+  ol.steps{list-style:none; counter-reset:step; margin:6px 0 10px;}
+  ol.steps > li{counter-increment:step; position:relative; padding-left:28px; margin-bottom:11px; font-size:13.5px; color:var(--ink); max-width:6.1in; page-break-inside:avoid;}
+  ol.steps > li::before{content:counter(step); position:absolute; left:0; top:0; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line); width:19px; height:19px; border-radius:50%; text-align:center; line-height:17px;}
+  ol.steps > li > .act{font-weight:600;}
+  ol.steps ul{list-style:none; margin:5px 0 0;}
+  ol.steps ul li{font-size:12.5px; color:var(--ink-soft); padding-left:15px; position:relative; margin-bottom:3px; max-width:5.7in;}
+  ol.steps ul li::before{content:""; position:absolute; left:3px; top:8px; width:4px; height:4px; border-radius:50%; background:var(--accent-line);}
+  .url{font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; color:var(--teal); white-space:nowrap;}
+  code{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink);}
+
+  ul.plain{list-style:none; margin:4px 0 7px;}
+  ul.plain li{font-size:13.5px; color:var(--ink-soft); padding-left:17px; position:relative; margin-bottom:6px; max-width:6.1in;}
+  ul.plain li::before{content:""; position:absolute; left:2px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--accent);}
+
+  .cue{background:var(--teal-soft); border:1px solid var(--teal-line); border-left:4px solid var(--teal); border-radius:0 8px 8px 0; padding:11px 15px; margin:14px 0 10px; page-break-inside:avoid;}
+  .cue .lab{font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:5px;}
+  .cue ul{list-style:none; margin:2px 0 0;}
+  .cue li{font-size:13px; color:#244f49; padding-left:15px; position:relative; margin-bottom:5px; max-width:6in;}
+  .cue li::before{content:""; position:absolute; left:2px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--teal);}
+
+  .footer{margin-top:30px; border-top:1px solid var(--rule); padding-top:12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.08em; color:var(--ink-faint); text-transform:uppercase; display:flex; justify-content:space-between;}
+
+  @page{size:8.5in 11in; margin:0.62in 0.8in;}
+  @media print{
+    html,body{background:#ffffff;}
+    .doc{max-width:none; margin:0; padding:0; background:#ffffff;}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="eyb">Beta Testing Plan</div>
+  <h1><em>Hands-on</em> with ThriveIQ</h1>
+
+  <p class="intro">A short, guided exercise to experience ThriveIQ the way its users will, and to confirm the numbers read true against the current portal. Work through the sections in order: sign in, then two hands-on sections (as an administrator, then as a client), then a data check. Each step spells out exactly what to do.</p>
+
+  <div class="topic"><span class="tn">1</span>Signing in</div>
+  <div class="tix">Everything starts from your invite email</div>
+  <ol class="steps">
+    <li><span class="act">Open your invite email and set up your account.</span>
+      <ul>
+        <li>Click the link in the invite and set your password.</li>
+        <li>When prompted, set up an authenticator app. This is your two-step sign-in.</li>
+        <li>You'll be signed in to ThriveIQ once that's done.</li>
+      </ul>
+    </li>
+    <li><span class="act">To sign back in later, go to:</span><br><span class="url">https://thriveiq-staging.thriveap.com/iq/login</span>
+      <ul>
+        <li>Enter your email and password, then the current code from your authenticator app.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="topic"><span class="tn">2</span>As a ThriveAP administrator</div>
+  <div class="tix">Managing the people who use ThriveIQ and what they can see</div>
+  <ol class="steps">
+    <li><span class="act">Open User Management.</span>
+      <ul>
+        <li>Switch between the <b>Client users</b> and <b>ThriveAP team</b> toggles to see each group.</li>
+        <li>Review the users, their roles, and site access.</li>
+      </ul>
+    </li>
+    <li><span class="act">Invite one test user, to yourself.</span>
+      <ul>
+        <li><b>Only ever invite yourself.</b> The beta site sends real email, so any other address would send that person a real invitation.</li>
+        <li>So the invite reaches you, send it to your own address with a plus-tag on the end: <code>name+test@thriveap.com</code> (for example <code>jane.doe+test@thriveap.com</code>). Mail treats it as a separate address, but it still lands in your inbox, and it keeps this tester from colliding with your admin login.</li>
+        <li>Pick <b>Client user</b> as the account type, choose <b>UPMC</b> from the Client dropdown (it's the only option for now), then pick a persona: Director, Manager, Executive, or Program Administrator.</li>
+        <li>Confirm the user appears in the list.</li>
+        <li>Finish setting up that test user, and do it in a <b>private/incognito window</b> (or a different browser). That's the easiest way to stay signed in as your admin in one window and as the test user in the other, without them signing each other out:
+          <ul>
+            <li>Open the invite email, click the link, and set a password.</li>
+            <li>When prompted, set up the authenticator app. This is the test user's two-step sign-in.</li>
+            <li>You'll land signed in as the test user, which confirms the invite flow works end to end. You'll use this login in section 3.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><span class="act">Manage the user.</span>
+      <ul>
+        <li>The row actions all work: change role, resend or re-invite, disable and re-enable, unlock, and reset two-step sign-in. Feel free to experiment with these on the test users you create. (A couple of these labels are still being finalized and may shift slightly during the beta.)</li>
+        <li>Only experiment on the test users you invited, never the real Admins or other users. Trying to disable your own account should be blocked.</li>
+      </ul>
+    </li>
+  </ol>
+  <p>That's the administrator view: inviting people and setting what they can see. Next, in section 3, you'll step into a client's shoes and go deep into each section.</p>
+  <p>You don't need to tidy up afterward. The test accounts you create get cleared before the real UPMC invitations go out.</p>
+
+  <div class="topic"><span class="tn">3</span>As a client user</div>
+  <div class="tix">Each of the four roles: Director, Manager, Executive, Program Administrator</div>
+  <p>This is the heart of it: step into a client's shoes and see what each role sees. There are two ways in, and they show the same thing. The only difference is that <b>View as</b> adds a bar across the top so you always know you're viewing as someone.</p>
+  <ul class="plain">
+    <li><b>Sign in as the test user</b> you set up, in a private/incognito window, to use ThriveIQ exactly as a UPMC client would. A few actions, like exporting a provider's record, only work this way.</li>
+    <li><b>Use View as</b> from User Management to step into a role without a second login. Quickest way to move between the four roles.</li>
+  </ul>
+  <p>Walk the steps below whichever way you prefer, then repeat for each of the four roles.</p>
+  <ol class="steps">
+    <li><span class="act">Overview.</span>
+      <ul>
+        <li>Does it lead with what matters for this role?</li>
+        <li>Do the tiles and numbers make sense?</li>
+      </ul>
+    </li>
+    <li><span class="act">Walk the five pillars, and explore the definitions.</span>
+      <ul>
+        <li>Open each in turn: Readiness, Engagement, Satisfaction, Financials, Retention.</li>
+        <li>On each pillar, hover the <b>info icon</b> (the small i beside a tile's title) to see what that metric means and how it's figured.</li>
+        <li>Some tiles won't show a trend arrow yet. An arrow compares against an earlier period, so it needs a full period of history behind it before it can appear. Those tiles will start showing their arrows as that history builds. Arrows show on the 30 and 90 day ranges only; 12 months and Year to date don't show them by design.</li>
+        <li>In the provider table, hover a <b>column header</b> for its definition. Columns are shortened to fit, for example "Know. gain," "Time-to-ready," and "EBM," and the mouseover spells each one out.</li>
+        <li>The same definition appears anywhere a measure shows up, and they're all collected on the Glossary page, so you can hover to learn as you go rather than memorize anything.</li>
+        <li>Take your time here: do the definitions read clearly, and do they match how you'd describe these metrics? Note anything confusing or off.</li>
+      </ul>
+    </li>
+    <li><span class="act">Open a provider's record.</span>
+      <ul>
+        <li>Go to the provider list, click into a provider, and review each tab.</li>
+        <li>To export a single provider's record, sign in as the UPMC user you invited (<code>name+test</code>). Export record isn't available inside View as.</li>
+      </ul>
+    </li>
+    <li><span class="act">Export, filter, and scope.</span>
+      <ul>
+        <li>Export a view using the pillar page's Export CSV.</li>
+        <li>Try the filters.</li>
+        <li>Save a view, then reopen it to confirm it's there.</li>
+        <li>As the Manager, scope to a single site.</li>
+      </ul>
+    </li>
+    <li><span class="act">Check On the radar and the watch list.</span>
+      <ul>
+        <li>Open On the radar on the Overview.</li>
+        <li>Open a provider's watch list.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="topic"><span class="tn">4</span>Confirming the data</div>
+  <div class="tix">A quick comparison against the current portal</div>
+  <p>Compare these three against the current portal. The portal is live, but staging's data is a snapshot from a recent date, so it won't include the last few days. Use the same program on both sides, and end your date range on staging's most recent day of data on both systems, so the two line up:</p>
+  <p><span class="url">https://thriveiq.thriveap.com/dashboard</span></p>
+  <ul class="plain">
+    <li><b>Enrollees and the count</b>: who's in the program, and how many.</li>
+    <li><b>Attendance summary</b>: the attendance figures.</li>
+    <li><b>Feedback summary</b>: the ratings and feedback.</li>
+  </ul>
+  <p>Anything that doesn't line up, note both numbers and we'll explain it.</p>
+
+  <div class="cue">
+    <div class="lab">A few things are expected, not problems</div>
+    <ul>
+      <li>Anywhere a tile reads <b>"Not yet connected,"</b> that's a data source we're still building, not a loading screen. It fills in once we connect it.</li>
+      <li><b>Financials</b> reads "Not yet connected" until the Bonfire feed is checked.</li>
+      <li><b>Demonstrated Readiness</b> shows zero for active providers because it's earned at program milestones. It fills in as cohorts reach those checkpoints and complete the program.</li>
+      <li><b>Response rate</b> counts TTP providers only, so it won't match a figure that includes everyone.</li>
+      <li><b>Comment counts</b> leave out placeholder entries (blank or "n/a" style), so they can read lower than the portal.</li>
+      <li><b>"On track"</b> leaves out providers on leave, and counts anyone not yet assessed as not on track.</li>
+      <li><b>Feedback totals</b> can differ from the portal, where about 265 held-back submissions are still waiting on a one-time load.</li>
+      <li><b>Many provider details show a dash for now</b>, for example license number, and knowledge gain for anyone without both a pre and post assessment. That's a data gap we're still filling, not a bug.</li>
+    </ul>
+  </div>
+
+  <div class="topic"><span class="tn">5</span>Sharing feedback</div>
+  <div class="tix">No formal write-up needed, just tell us what you find</div>
+  <ul class="plain">
+    <li><b>Email Jamie at any point</b> (jamie.holland@fortyau.com) with anything you notice: a bug, a question, or a reaction. Short notes as you go are perfect.</li>
+    <li><b>Include a few details</b> with each note: which role you were in, the page you were on, and a screenshot if you can. That makes each one much faster for us to act on.</li>
+    <li>We'll also meet for a <b>check-in every Thursday</b> to walk through what's come up and answer questions together.</li>
+  </ul>
+
+  <div class="footer">
+    <span>ThriveIQ Beta · Testing Plan</span>
+    <span>FortyAU</span>
+  </div>
+
+</div>
+</body>
+</html>
