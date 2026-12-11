@@ -634,6 +634,10 @@
   .vm-range a.on{background:var(--blue-soft);color:var(--blue);font-weight:600;}
   .vm-scope{display:flex;flex-direction:column;gap:5px;}
   .vm-scope label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer;}
+.vm-tier{margin-top:14px;}
+.vm-tier:first-of-type{margin-top:0;}
+.vm-tier-h{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+.vm-tier .vm-scope{gap:6px;}
   .vm-saved{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;}
   .vm-empty{font-size:12.5px;color:var(--muted);padding:2px 0;}
   .vm-view{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:7px;}
@@ -1183,10 +1187,24 @@ const TESTERS={
       vr.querySelectorAll('a[data-r]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.VIEW.range=a.getAttribute('data-r');window.__applyView();});});};
     // scope sections are rebuilt per persona (each role sees only its own Site/Program levels)
     var LBL={site:'Site',prog:'Program'};
+    window.__progTiers={
+      TTP:['Acute Care Pediatrics','Adult Medicine','Cardiology','Critical Care','Emergency Medicine Asynchronous','Family Medicine','Gastroenterology','General Oncology','Hospital Medicine','Neurology','Pediatrics','Psychiatry & Mental Health','Urgent Care'].map(function(n){return {value:n,label:n};}),
+      Upskilling:[['Dermatology Upskilling','Dermatology'],['Geriatrics Upskilling','Geriatrics'],['Non-Surgical Orthopedics Upskilling','Non-Surgical Orthopedics'],['Pediatrics Upskilling','Pediatrics'],['Psychiatry/Mental Health Upskilling','Psychiatry/Mental Health']].map(function(a){return {value:a[0],label:a[1]};})
+    };
     window.__buildScope=function(cfg){var vs=document.getElementById('vmScope'); if(!vs)return; cfg=cfg||{};
-      var html=''; ['site','prog'].forEach(function(k){var opts=cfg[k]; if(!opts||!opts.length)return;
-        html+='<div class="vm-sec vm-scopesec vm-scope-'+k+'"><div class="vm-h">'+LBL[k]+'</div><div class="vm-scope">'
-          +opts.map(function(v){return '<label><input type="checkbox" data-vf="'+k+'" value="'+v+'"> '+v+'</label>';}).join('')+'</div></div>';});
+      var html='';
+      if(cfg.site&&cfg.site.length){
+        html+='<div class="vm-sec vm-scopesec vm-scope-site"><div class="vm-h">Site</div><div class="vm-scope">'
+          +cfg.site.map(function(v){return '<label><input type="checkbox" data-vf="site" value="'+v+'"> '+v+'</label>';}).join('')+'</div></div>';
+      }
+      var T=window.__progTiers||{};
+      if((T.TTP&&T.TTP.length)||(T.Upskilling&&T.Upskilling.length)){
+        html+='<div class="vm-sec vm-scopesec vm-scope-prog">';
+        ['TTP','Upskilling'].forEach(function(tier){var items=T[tier]||[]; if(!items.length)return;
+          html+='<div class="vm-tier"><div class="vm-tier-h">'+tier+'</div><div class="vm-scope">'
+            +items.map(function(it){return '<label><input type="checkbox" data-vf="prog" value="'+it.value+'"> '+it.label+'</label>';}).join('')+'</div></div>';});
+        html+='</div>';
+      }
       vs.innerHTML=html;
       vs.querySelectorAll('input[data-vf]').forEach(function(x){x.addEventListener('change',function(){readScope();window.__applyView();});});};
     window.__buildRanges(window.__curRanges,window.VIEW.range);
